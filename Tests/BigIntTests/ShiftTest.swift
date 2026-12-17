@@ -5,43 +5,43 @@
 //  Created by Leif Ibsen on 11/12/2018.
 //
 
-import XCTest
+import Testing
 @testable import BigInt
 
-class ShiftTest: XCTestCase {
+@Suite struct ShiftTest {
 
-    func test1() {
+    @Test func test1() {
         let x1 = BInt(bitWidth: 200)
-        XCTAssertEqual(x1, (x1 << 3) >> 3)
-        XCTAssertEqual(x1 << -3, x1 >> 3)
-        XCTAssertEqual(x1 << 3, x1 >> -3)
-        XCTAssertEqual(x1, (x1 << 300) >> 300)
-        XCTAssertEqual(x1 << -300, x1 >> 300)
-        XCTAssertEqual(x1 << 300, x1 >> -300)
+        #expect(x1 == (x1 << 3) >> 3)
+        #expect(x1 << -3 == x1 >> 3)
+        #expect(x1 << 3 == x1 >> -3)
+        #expect(x1 == (x1 << 300) >> 300)
+        #expect(x1 << -300 == x1 >> 300)
+        #expect(x1 << 300 == x1 >> -300)
         let x2 = BInt("1234567890")!
-        XCTAssertEqual(x2, (x2 << 200) / (BInt.ONE << 200))
+        #expect(x2 == (x2 << 200) / (BInt.ONE << 200))
         var x3 = x2
         x3 <<= 1
-        XCTAssertEqual(x3, BInt("2469135780")!)
+        #expect(x3 == BInt("2469135780")!)
     }
 
-    func test2() {
+    @Test func test2() {
         let x: Limbs = [0]
-        XCTAssertEqual(x.shiftedLeft(0), [0])
-        XCTAssertEqual(x.shiftedLeft(1), [0])
-        XCTAssertEqual(x.shiftedLeft(64), [0])
-        XCTAssertEqual(x.shiftedLeft(65), [0])
-        XCTAssertEqual(x.shiftedLeft(128), [0])
-        XCTAssertEqual(x.shiftedLeft(129), [0])
+        #expect(x.shiftedLeft(0) == [0])
+        #expect(x.shiftedLeft(1) == [0])
+        #expect(x.shiftedLeft(64) == [0])
+        #expect(x.shiftedLeft(65) == [0])
+        #expect(x.shiftedLeft(128) == [0])
+        #expect(x.shiftedLeft(129) == [0])
     }
     
-    func test3() {
-        XCTAssertEqual(BInt.ZERO << Int.max, BInt.ZERO)
-        XCTAssertEqual(BInt.ZERO >> Int.max, BInt.ZERO)
-        XCTAssertEqual(BInt.ONE >> Int.max, BInt.ZERO)
-        XCTAssertEqual(BInt.ZERO << Int.min, BInt.ZERO)
-        XCTAssertEqual(BInt.ZERO >> Int.min, BInt.ZERO)
-        XCTAssertEqual(BInt.ONE << Int.min, BInt.ZERO)
+    @Test func test3() {
+        #expect(BInt.ZERO << Int.max == BInt.ZERO)
+        #expect(BInt.ZERO >> Int.max == BInt.ZERO)
+        #expect(BInt.ONE >> Int.max == BInt.ZERO)
+        #expect(BInt.ZERO << Int.min == BInt.ZERO)
+        #expect(BInt.ZERO >> Int.min == BInt.ZERO)
+        #expect(BInt.ONE << Int.min == BInt.ZERO)
     }
 
 }

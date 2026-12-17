@@ -5,10 +5,10 @@
 //  Created by Leif Ibsen on 25/08/2022.
 //
 
-import XCTest
+import Testing
 @testable import BigInt
 
-class ComparisonTest: XCTestCase {
+@Suite struct ComparisonTest {
     
     func doTest1(_ a: BInt, _ b: BInt) {
         let eq = a == b
@@ -17,11 +17,11 @@ class ComparisonTest: XCTestCase {
         let le = a <= b
         let gt = a > b
         let ge = a >= b
-        XCTAssertNotEqual(eq, ne)
-        XCTAssertNotEqual(lt, eq || gt)
-        XCTAssertNotEqual(gt, eq || lt)
-        XCTAssertEqual(le, eq || lt)
-        XCTAssertEqual(ge, eq || gt)
+        #expect(eq != ne)
+        #expect(lt != eq || gt)
+        #expect(gt != eq || lt)
+        #expect(le == eq || lt)
+        #expect(ge == eq || gt)
     }
 
     func doTest2(_ a: BInt, _ b: Int) {
@@ -31,11 +31,11 @@ class ComparisonTest: XCTestCase {
         let le = a <= b
         let gt = a > b
         let ge = a >= b
-        XCTAssertNotEqual(eq, ne)
-        XCTAssertNotEqual(lt, eq || gt)
-        XCTAssertNotEqual(gt, eq || lt)
-        XCTAssertEqual(le, eq || lt)
-        XCTAssertEqual(ge, eq || gt)
+        #expect(eq != ne)
+        #expect(lt != eq || gt)
+        #expect(gt != eq || lt)
+        #expect(le == eq || lt)
+        #expect(ge == eq || gt)
     }
 
     func doTest3(_ a: Int, _ b: BInt) {
@@ -45,14 +45,14 @@ class ComparisonTest: XCTestCase {
         let le = a <= b
         let gt = a > b
         let ge = a >= b
-        XCTAssertNotEqual(eq, ne)
-        XCTAssertNotEqual(lt, eq || gt)
-        XCTAssertNotEqual(gt, eq || lt)
-        XCTAssertEqual(le, eq || lt)
-        XCTAssertEqual(ge, eq || gt)
+        #expect(eq != ne)
+        #expect(lt != eq || gt)
+        #expect(gt != eq || lt)
+        #expect(le == eq || lt)
+        #expect(ge == eq || gt)
     }
 
-    func test1() {
+    @Test func test1() {
         doTest1(BInt.ZERO, BInt.ZERO)
         for _ in 0 ..< 10 {
             let a = BInt(bitWidth: 100)
@@ -68,7 +68,7 @@ class ComparisonTest: XCTestCase {
         }
     }
 
-    func test2() {
+    @Test func test2() {
         doTest2(BInt.ZERO, 0)
         for _ in 0 ..< 10 {
             let a = BInt(bitWidth: 50)
@@ -85,7 +85,7 @@ class ComparisonTest: XCTestCase {
         }
     }
     
-    func test3() {
+    @Test func test3() {
         doTest3(0, BInt.ZERO)
         for _ in 0 ..< 10 {
             let b = BInt(bitWidth: 50)
@@ -105,82 +105,82 @@ class ComparisonTest: XCTestCase {
     func doTestEq(_ a: BInt, _ b: BInt) {
         let ia = a.asInt()!
         let ib = b.asInt()!
-        XCTAssertEqual(a == b, ia == b)
-        XCTAssertEqual(a == b, a == ib)
-        XCTAssertEqual(a == -b, ia == -b)
-        XCTAssertEqual(a == -b, a == -ib)
-        XCTAssertEqual(-a == b, -ia == b)
-        XCTAssertEqual(-a == b, -a == ib)
-        XCTAssertEqual(-a == -b, -ia == -b)
-        XCTAssertEqual(-a == -b, -a == -ib)
+        #expect((a == b) == (ia == b))
+        #expect((a == b) == (a == ib))
+        #expect((a == -b) == (ia == -b))
+        #expect((a == -b) == (a == -ib))
+        #expect((-a == b) == (-ia == b))
+        #expect((-a == b) == (-a == ib))
+        #expect((-a == -b) == (-ia == -b))
+        #expect((-a == -b) == (-a == -ib))
     }
 
     func doTestNe(_ a: BInt, _ b: BInt) {
         let ia = a.asInt()!
         let ib = b.asInt()!
-        XCTAssertEqual(a != b, ia != b)
-        XCTAssertEqual(a != b, a != ib)
-        XCTAssertEqual(a != -b, ia != -b)
-        XCTAssertEqual(a != -b, a != -ib)
-        XCTAssertEqual(-a != b, -ia != b)
-        XCTAssertEqual(-a != b, -a != ib)
-        XCTAssertEqual(-a != -b, -ia != -b)
-        XCTAssertEqual(-a != -b, -a != -ib)
+        #expect((a != b) == (ia != b))
+        #expect((a != b) == (a != ib))
+        #expect((a != -b) == (ia != -b))
+        #expect((a != -b) == (a != -ib))
+        #expect((-a != b) == (-ia != b))
+        #expect((-a != b) == (-a != ib))
+        #expect((-a != -b) == (-ia != -b))
+        #expect((-a != -b) == (-a != -ib))
     }
 
     func doTestLt(_ a: BInt, _ b: BInt) {
         let ia = a.asInt()!
         let ib = b.asInt()!
-        XCTAssertEqual(a < b, ia < b)
-        XCTAssertEqual(a < b, a < ib)
-        XCTAssertEqual(a < -b, ia < -b)
-        XCTAssertEqual(a < -b, a < -ib)
-        XCTAssertEqual(-a < b, -ia < b)
-        XCTAssertEqual(-a < b, -a < ib)
-        XCTAssertEqual(-a < -b, -ia < -b)
-        XCTAssertEqual(-a < -b, -a < -ib)
+        #expect((a < b) == (ia < b))
+        #expect((a < b) == (a < ib))
+        #expect((a < -b) == (ia < -b))
+        #expect((a < -b) == (a < -ib))
+        #expect((-a < b) == (-ia < b))
+        #expect((-a < b) == (-a < ib))
+        #expect((-a < -b) == (-ia < -b))
+        #expect((-a < -b) == (-a < -ib))
     }
 
     func doTestLe(_ a: BInt, _ b: BInt) {
         let ia = a.asInt()!
         let ib = b.asInt()!
-        XCTAssertEqual(a <= b, ia <= b)
-        XCTAssertEqual(a <= b, a <= ib)
-        XCTAssertEqual(a <= -b, ia <= -b)
-        XCTAssertEqual(a <= -b, a <= -ib)
-        XCTAssertEqual(-a <= b, -ia <= b)
-        XCTAssertEqual(-a <= b, -a <= ib)
-        XCTAssertEqual(-a <= -b, -ia <= -b)
-        XCTAssertEqual(-a <= -b, -a <= -ib)
+        #expect((a <= b) == (ia <= b))
+        #expect((a <= b) == (a <= ib))
+        #expect((a <= -b) == (ia <= -b))
+        #expect((a <= -b) == (a <= -ib))
+        #expect((-a <= b) == (-ia <= b))
+        #expect((-a <= b) == (-a <= ib))
+        #expect((-a <= -b) == (-ia <= -b))
+        #expect((-a <= -b) == (-a <= -ib))
     }
 
     func doTestGt(_ a: BInt, _ b: BInt) {
         let ia = a.asInt()!
         let ib = b.asInt()!
-        XCTAssertEqual(a > b, ia > b)
-        XCTAssertEqual(a > b, a > ib)
-        XCTAssertEqual(a > -b, ia > -b)
-        XCTAssertEqual(a > -b, a > -ib)
-        XCTAssertEqual(-a > b, -ia > b)
-        XCTAssertEqual(-a > b, -a > ib)
-        XCTAssertEqual(-a > -b, -ia > -b)
-        XCTAssertEqual(-a > -b, -a > -ib)
+        #expect((a > b) == (ia > b))
+        #expect((a > b) == (a > ib))
+        #expect((a > -b) == (ia > -b))
+        #expect((a > -b) == (a > -ib))
+        #expect((-a > b) == (-ia > b))
+        #expect((-a > b) == (-a > ib))
+        #expect((-a > -b) == (-ia > -b))
+        #expect((-a > -b) == (-a > -ib))
     }
 
     func doTestGe(_ a: BInt, _ b: BInt) {
         let ia = a.asInt()!
         let ib = b.asInt()!
-        XCTAssertEqual(a >= b, ia >= b)
-        XCTAssertEqual(a >= b, a >= ib)
-        XCTAssertEqual(a >= -b, ia >= -b)
-        XCTAssertEqual(a >= -b, a >= -ib)
-        XCTAssertEqual(-a >= b, -ia >= b)
-        XCTAssertEqual(-a >= b, -a >= ib)
-        XCTAssertEqual(-a >= -b, -ia >= -b)
-        XCTAssertEqual(-a >= -b, -a >= -ib)
+        #expect((a >= b) == (ia >= b))
+        #expect((a >= b) == (a >= ib))
+        #expect((a >= -b) == (ia >= -b))
+        #expect((a >= -b) == (a >= -ib))
+        #expect((-a >= b) == (-ia >= b))
+        #expect((-a >= b) == (-a >= ib))
+        #expect((-a >= -b) == (-ia >= -b))
+        #expect((-a >= -b) == (-a >= -ib))
     }
 
-    func test4() {
+    @Test func test4() {
         for _ in 0 ..< 100 {
             let a = BInt(bitWidth: 50)
             let b = BInt(bitWidth: 50)

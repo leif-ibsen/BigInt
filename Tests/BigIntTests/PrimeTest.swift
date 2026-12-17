@@ -5,10 +5,10 @@
 //  Created by Leif Ibsen on 15/12/2018.
 //
 
-import XCTest
+import Testing
 @testable import BigInt
 
-class PrimeTest: XCTestCase {
+@Suite struct PrimeTest {
 
     func hex2bytes(_ hex: String) -> Bytes? {
         guard hex.count & 1 == 0 else {
@@ -40,18 +40,18 @@ class PrimeTest: XCTestCase {
     }
 
     func doMersenne(_ x: Int) {
-        XCTAssertTrue((BInt(1) << x - 1).isProbablyPrime())
-        XCTAssertFalse((BInt(1) << x + 1).isProbablyPrime())
+        #expect((BInt(1) << x - 1).isProbablyPrime())
+        #expect(!(BInt(1) << x + 1).isProbablyPrime())
     }
 
-    func test1() {
-        XCTAssertFalse(BInt(100).isProbablyPrime())
+    @Test func test1() {
+        #expect(!BInt(100).isProbablyPrime())
         for i in 1 ... 5 {
-            XCTAssertTrue(BInt.probablePrime(100 * i).isProbablyPrime())
+            #expect(BInt.probablePrime(100 * i).isProbablyPrime())
         }
     }
 
-    func test2() {
+    @Test func test2() {
         doMersenne(3)
         doMersenne(5)
         doMersenne(7)
@@ -66,47 +66,47 @@ class PrimeTest: XCTestCase {
         doMersenne(521)
     }
     
-    func test3() {
-        XCTAssertEqual(BInt(-14).nextPrime(), BInt.TWO)
+    @Test func test3() {
+        #expect(BInt(-14).nextPrime() == BInt.TWO)
         var x = BInt.ZERO
         for _ in 0 ..< 1000 {
             let p = x.nextPrime()
-            XCTAssertTrue(p.isProbablyPrime())
+            #expect(p.isProbablyPrime())
             var z = x + 1
             while z < p {
-                XCTAssertFalse(z.isProbablyPrime())
+                #expect(!z.isProbablyPrime())
                 z += 1
             }
             x = p
         }
     }
 
-    func test4() {
+    @Test func test4() {
         for _ in 0 ..< 10 {
             let x = BInt(bitWidth: 100)
             let p = x.nextPrime()
-            XCTAssertTrue(p.isProbablyPrime())
+            #expect(p.isProbablyPrime())
             var z = x + 1
             while z < p {
-                XCTAssertFalse(z.isProbablyPrime())
+                #expect(!z.isProbablyPrime())
                 z += 1
             }
         }
     }
     
-    func test5() {
-        XCTAssertEqual(BInt.primorial(0), BInt(1))
-        XCTAssertEqual(BInt.primorial(1), BInt(1))
-        XCTAssertEqual(BInt.primorial(2), BInt(2))
-        XCTAssertEqual(BInt.primorial(3), BInt(6))
-        XCTAssertEqual(BInt.primorial(4), BInt(6))
-        XCTAssertEqual(BInt.primorial(5), BInt(30))
-        XCTAssertEqual(BInt.primorial(6), BInt(30))
-        XCTAssertEqual(BInt.primorial(7), BInt(210))
-        XCTAssertEqual(BInt.primorial(8), BInt(210))
-        XCTAssertEqual(BInt.primorial(9), BInt(210))
-        XCTAssertEqual(BInt.primorial(10), BInt(210))
-        XCTAssertEqual(BInt.primorial(11), BInt(2310))
+    @Test func test5() {
+        #expect(BInt.primorial(0) == BInt(1))
+        #expect(BInt.primorial(1) == BInt(1))
+        #expect(BInt.primorial(2) == BInt(2))
+        #expect(BInt.primorial(3) == BInt(6))
+        #expect(BInt.primorial(4) == BInt(6))
+        #expect(BInt.primorial(5) == BInt(30))
+        #expect(BInt.primorial(6) == BInt(30))
+        #expect(BInt.primorial(7) == BInt(210))
+        #expect(BInt.primorial(8) == BInt(210))
+        #expect(BInt.primorial(9) == BInt(210))
+        #expect(BInt.primorial(10) == BInt(210))
+        #expect(BInt.primorial(11) == BInt(2310))
     }
 
     let smallPrimes = [
@@ -120,30 +120,30 @@ class PrimeTest: XCTestCase {
         811, 821, 823, 827, 829, 839, 853, 857, 859, 863, 877, 881, 883, 887, 907, 911, 919, 929, 937, 941,
         947, 953, 967, 971, 977, 983, 991, 997]
 
-    func test6() {
+    @Test func test6() {
         let n = smallPrimes.count
         for i in 0 ..< n {
             let ppi = smallPrimes[i]
-            XCTAssertTrue(BInt(ppi).isProbablyPrime())
+            #expect(BInt(ppi).isProbablyPrime())
             if i < n - 1 {
                 let ppi1 = smallPrimes[i + 1]
                 if ppi < ppi1 - 1 {
                     for j in ppi + 1 ..< ppi1 {
-                        XCTAssertFalse(BInt(j).isProbablyPrime())
+                        #expect(!BInt(j).isProbablyPrime())
                     }
                 }
-                XCTAssertEqual(BInt(ppi).nextPrime(), BInt(ppi1))
+                #expect(BInt(ppi).nextPrime() == BInt(ppi1))
             }
         }
     }
 
-    func test7() {
+    @Test func test7() {
         var bw = 0
         for _ in 0 ..< 10 {
             bw += 100
             let p = BInt.probablePrime(bw)
-            XCTAssertTrue(p.isProbablyPrime())
-            XCTAssertEqual(bw, p.bitWidth)
+            #expect(p.isProbablyPrime())
+            #expect(bw == p.bitWidth)
         }
     }
 
@@ -464,15 +464,15 @@ class PrimeTest: XCTestCase {
         "ff43e72f",
     ]
 
-    func testPrimes() {
+    @Test func testPrimes() {
         for p in primes {
-            XCTAssertTrue(BInt(signed: hex2bytes(p)!).isProbablyPrime())
+            #expect(BInt(signed: hex2bytes(p)!).isProbablyPrime())
         }
     }
 
-    func testNonPrimes() {
+    @Test func testNonPrimes() {
         for p in nonPrimes {
-            XCTAssertFalse(BInt(signed: hex2bytes(p)!).isProbablyPrime())
+            #expect(!BInt(signed: hex2bytes(p)!).isProbablyPrime())
         }
     }
 

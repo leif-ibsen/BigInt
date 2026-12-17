@@ -5,10 +5,10 @@
 //  Created by Leif Ibsen on 04/09/2022.
 //
 
-import XCTest
+import Testing
 @testable import BigInt
 
-class DivExactTest: XCTestCase {
+@Suite struct DivExactTest {
 
     func doTest(_ x: BInt, _ d: BInt) {
         let q = x.quotientExact(dividingBy: d)
@@ -16,12 +16,12 @@ class DivExactTest: XCTestCase {
             print(x)
             print(d)
         }
-        XCTAssertEqual(x, q * d)
+        #expect(x == q * d)
     }
 
     func doTest(_ x: BInt, _ d: Int) {
         let q = x.quotientExact(dividingBy: BInt(d))
-        XCTAssertEqual(x, q * d)
+        #expect(x == q * d)
     }
 
     func doTest1(_ x: BInt, _ d: BInt) {
@@ -38,7 +38,7 @@ class DivExactTest: XCTestCase {
         doTest(-x, -d)
     }
 
-    func test1() {
+    @Test func test1() {
         doTest1(BInt.ZERO, BInt.ONE)
         for _ in 0 ..< 100 {
             let x = BInt(bitWidth: 200)
@@ -51,7 +51,7 @@ class DivExactTest: XCTestCase {
         }
     }
 
-    func test2() {
+    @Test func test2() {
         doTest2(BInt.ZERO, 1)
         for _ in 0 ..< 100 {
             let x = BInt(bitWidth: 200)

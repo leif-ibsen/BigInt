@@ -36,14 +36,14 @@ To use BigInt, in your project Package.swift file add a dependency like
 
 ```swift
 dependencies: [
-  package(url: "https://github.com/leif-ibsen/BigInt", from: "1.24.0"),
+  package(url: "https://github.com/leif-ibsen/BigInt", from: "1.25.0"),
 ]
 ```
 
 BigInt itself does not depend on other packages.
 
 > Important:
-BigInt requires Swift 5.0. It also requires that the `Int` and `UInt` types be 64 bit types.
+BigInt requires Swift 6. It also requires that the `Int` and `UInt` types be 64 bit types.
 
 ## Topics
 

@@ -5,10 +5,10 @@
 //  Created by Leif Ibsen on 04/02/2019.
 //
 
-import XCTest
+import Testing
 @testable import BigInt
 
-class ExpModTest: XCTestCase {
+@Suite struct ExpModTest {
 
     let a1 = BInt("43271512091896741409394736939900206368860872098952555939")!
     let x1 = BInt("42267688843543983783885633938053687583065584419295560555")!
@@ -25,46 +25,46 @@ class ExpModTest: XCTestCase {
     let m3 = BInt("10000000000000000000000000000000000000000")!
     let mp3 = BInt("1527229998585248450016808958343740453059")!
 
-    func test1() {
-        XCTAssertEqual(BInt(3).expMod(BInt(7), BInt(1)), BInt(0))
-        XCTAssertEqual(BInt(2).expMod(BInt(10), BInt(1000)), BInt(24))
+    @Test func test1() {
+        #expect(BInt(3).expMod(BInt(7), BInt(1)) == BInt(0))
+        #expect(BInt(2).expMod(BInt(10),BInt(1000)) == BInt(24))
     }
     
-    func test2() {
-        XCTAssertEqual(a1.expMod(x1, m1), mp1)
-        XCTAssertEqual(a1.expMod(-x1, m1), mp1.modInverse(m1))
-        XCTAssertEqual((-a1).expMod(x1, m1), m1 - mp1)
-        XCTAssertEqual((-a1).expMod(-x1, m1), (m1 - mp1).modInverse(m1))
-        XCTAssertEqual(a2.expMod(x2, m2), mp2)
-        XCTAssertEqual(a2.expMod(-x2, m2), mp2.modInverse(m2))
-        XCTAssertEqual((-a2).expMod(x2, m2), m2 - mp2)
-        XCTAssertEqual((-a2).expMod(-x2, m2), (m2 - mp2).modInverse(m2))
-        XCTAssertEqual(a3.expMod(x3, m3), mp3)
-        XCTAssertEqual(a3.expMod(-x3, m3), mp3.modInverse(m3))
-        XCTAssertEqual((-a3).expMod(x3, m3), m3 - mp3)
-        XCTAssertEqual((-a3).expMod(-x3, m3), (m3 - mp3).modInverse(m3))
+    @Test func test2() {
+        #expect(a1.expMod(x1, m1) == mp1)
+        #expect(a1.expMod(-x1, m1) == mp1.modInverse(m1))
+        #expect((-a1).expMod(x1, m1) == m1 - mp1)
+        #expect((-a1).expMod(-x1, m1) == (m1 - mp1).modInverse(m1))
+        #expect(a2.expMod(x2, m2) == mp2)
+        #expect(a2.expMod(-x2, m2) == mp2.modInverse(m2))
+        #expect((-a2).expMod(x2, m2) == m2 - mp2)
+        #expect((-a2).expMod(-x2, m2) == (m2 - mp2).modInverse(m2))
+        #expect(a3.expMod(x3, m3) == mp3)
+        #expect(a3.expMod(-x3, m3) == mp3.modInverse(m3))
+        #expect((-a3).expMod(x3, m3) == m3 - mp3)
+        #expect((-a3).expMod(-x3, m3) == (m3 - mp3).modInverse(m3))
     }
 
-    func test3() {
-        XCTAssertEqual(BInt(-2).expMod(BInt(0), BInt(11)), BInt(1))
-        XCTAssertEqual(BInt(2).expMod(BInt(0), BInt(11)), BInt(1))
-        XCTAssertEqual(BInt(1).expMod(BInt(2), BInt(11)), BInt(1))
-        XCTAssertEqual(BInt(1).expMod(BInt(-2), BInt(11)), BInt(1))
-        XCTAssertEqual(BInt(-2).expMod(BInt(-3), BInt(11)), BInt(4))
-        XCTAssertEqual(BInt(-11).expMod(BInt(2), BInt(11)), BInt(0))
-        XCTAssertEqual(BInt(2).expMod(BInt(5), BInt(11)), BInt(10))
-        XCTAssertEqual(BInt(2).expMod(BInt(-5), BInt(11)), BInt(10))
-        XCTAssertEqual(BInt(2).expMod(BInt(4), BInt(11)), BInt(5))
-        XCTAssertEqual(BInt(2).expMod(BInt(-4), BInt(11)), BInt(9))
-        XCTAssertEqual(BInt(-2).expMod(BInt(5), BInt(11)), BInt(1))
-        XCTAssertEqual(BInt(-2).expMod(BInt(-5), BInt(11)), BInt(1))
-        XCTAssertEqual(BInt(-2).expMod(BInt(4), BInt(11)), BInt(5))
-        XCTAssertEqual(BInt(-2).expMod(BInt(-4), BInt(11)), BInt(9))
-        XCTAssertEqual(BInt(0).expMod(BInt(5), BInt(11)), BInt(0))
-        XCTAssertEqual(BInt(0).expMod(BInt(4), BInt(11)), BInt(0))
+    @Test func test3() {
+        #expect(BInt(-2).expMod(BInt(0), BInt(11)) == BInt(1))
+        #expect(BInt(2).expMod(BInt(0), BInt(11)) == BInt(1))
+        #expect(BInt(1).expMod(BInt(2), BInt(11)) == BInt(1))
+        #expect(BInt(1).expMod(BInt(-2), BInt(11)) == BInt(1))
+        #expect(BInt(-2).expMod(BInt(-3), BInt(11)) == BInt(4))
+        #expect(BInt(-11).expMod(BInt(2), BInt(11)) == BInt(0))
+        #expect(BInt(2).expMod(BInt(5), BInt(11)) == BInt(10))
+        #expect(BInt(2).expMod(BInt(-5), BInt(11)) == BInt(10))
+        #expect(BInt(2).expMod(BInt(4), BInt(11)) == BInt(5))
+        #expect(BInt(2).expMod(BInt(-4), BInt(11)) == BInt(9))
+        #expect(BInt(-2).expMod(BInt(5), BInt(11)) == BInt(1))
+        #expect(BInt(-2).expMod(BInt(-5), BInt(11)) == BInt(1))
+        #expect(BInt(-2).expMod(BInt(4), BInt(11)) == BInt(5))
+        #expect(BInt(-2).expMod(BInt(-4),  BInt(11)) == BInt(9))
+        #expect(BInt(0).expMod(BInt(5), BInt(11)) == BInt(0))
+        #expect(BInt(0).expMod(BInt(4), BInt(11)) == BInt(0))
     }
     
-    func test4() {
+    @Test func test4() {
         doTest4(BInt.ONE, BInt.ONE, BInt.ONE)
         doTest4(BInt.ONE, BInt.ONE, BInt.ONE << 1)
         doTest4(a1, x1, m1)
@@ -93,18 +93,18 @@ class ExpModTest: XCTestCase {
         
         // r1 = r2 by chinese remainder theorem
         
-        XCTAssertEqual(r1, r2)
+        #expect(r1 == r2)
     }
     
     // Barrett reduction must give same result as standard reduction
-    func test5() {
+    @Test func test5() {
         doTest5(a1, x1, mp1)
         doTest5(a2, x2, mp2)
         doTest5(a3, x3, mp3)
     }
 
     func doTest5(_ a: BInt, _ x: BInt, _ m: BInt) {
-        XCTAssertEqual(basicExpMod(a, x, m), BInt.BarrettModulus(a, m).expMod(x))
+        #expect(basicExpMod(a, x, m) == BInt.BarrettModulus(a, m).expMod(x))
     }
     
     // Straight forward (slow) expMod
@@ -123,7 +123,7 @@ class ExpModTest: XCTestCase {
     }
     
     // expMod with Int modulus must give same result as expMod with BInt modulus
-    func test6() {
+    @Test func test6() {
         doTest6(a1, x1, 1)
         doTest6(a1, x1, 2)
         doTest6(a1, x1, Int.max)
@@ -136,30 +136,30 @@ class ExpModTest: XCTestCase {
     func doTest6(_ a: BInt, _ x: BInt, _ m: Int) {
         let x1 = a.expMod(x, m)
         let x2 = a.expMod(x, BInt(m))
-        XCTAssertEqual(BInt(x1), x2)
+        #expect(BInt(x1) == x2)
         let x3 = (-a).expMod(x, m)
         let x4 = (-a).expMod(x, BInt(m))
-        XCTAssertEqual(BInt(x3), x4)
+        #expect(BInt(x3) == x4)
         if x2.gcd(BInt(m)) == 1 {
             let x5 = a.expMod(-x, m)
             let x6 = a.expMod(-x, BInt(m))
-            XCTAssertEqual(BInt(x5), x6)
+            #expect(BInt(x5) == x6)
             let x7 = (-a).expMod(-x, m)
             let x8 = (-a).expMod(-x, BInt(m))
-            XCTAssertEqual(BInt(x7), x8)
+            #expect(BInt(x7) == x8)
         }
     }
 
     // To test a bug in Pow2Modulus
-    func test7() {
-        XCTAssertEqual(a1.expMod(BInt.ONE, BInt.ONE << 63), basicExpMod(a1, BInt.ONE, BInt.ONE << 63))
-        XCTAssertEqual(a1.expMod(BInt.ONE, BInt.ONE << 64), basicExpMod(a1, BInt.ONE, BInt.ONE << 64))
-        XCTAssertEqual(a1.expMod(BInt.ONE, BInt.ONE << 65), basicExpMod(a1, BInt.ONE, BInt.ONE << 65))
-        XCTAssertEqual(a1.expMod(BInt.ONE, BInt.ONE << 127), basicExpMod(a1, BInt.ONE, BInt.ONE << 127))
-        XCTAssertEqual(a1.expMod(BInt.ONE, BInt.ONE << 128), basicExpMod(a1, BInt.ONE, BInt.ONE << 128))
-        XCTAssertEqual(a1.expMod(BInt.ONE, BInt.ONE << 129), basicExpMod(a1, BInt.ONE, BInt.ONE << 129))
-        XCTAssertEqual(a1.expMod(BInt.ONE, BInt.ONE << 191), basicExpMod(a1, BInt.ONE, BInt.ONE << 191))
-        XCTAssertEqual(a1.expMod(BInt.ONE, BInt.ONE << 192), basicExpMod(a1, BInt.ONE, BInt.ONE << 192))
-        XCTAssertEqual(a1.expMod(BInt.ONE, BInt.ONE << 193), basicExpMod(a1, BInt.ONE, BInt.ONE << 193))
+    @Test func test7() {
+        #expect(a1.expMod(BInt.ONE, BInt.ONE << 63) == basicExpMod(a1, BInt.ONE, BInt.ONE << 63))
+        #expect(a1.expMod(BInt.ONE, BInt.ONE << 64) == basicExpMod(a1, BInt.ONE, BInt.ONE << 64))
+        #expect(a1.expMod(BInt.ONE, BInt.ONE << 65) == basicExpMod(a1, BInt.ONE, BInt.ONE << 65))
+        #expect(a1.expMod(BInt.ONE, BInt.ONE << 127) == basicExpMod(a1, BInt.ONE, BInt.ONE << 127))
+        #expect(a1.expMod(BInt.ONE, BInt.ONE << 128) == basicExpMod(a1, BInt.ONE, BInt.ONE << 128))
+        #expect(a1.expMod(BInt.ONE, BInt.ONE << 129) == basicExpMod(a1, BInt.ONE, BInt.ONE << 129))
+        #expect(a1.expMod(BInt.ONE, BInt.ONE << 191) == basicExpMod(a1, BInt.ONE, BInt.ONE << 191))
+        #expect(a1.expMod(BInt.ONE, BInt.ONE << 192) == basicExpMod(a1, BInt.ONE, BInt.ONE << 192))
+        #expect(a1.expMod(BInt.ONE, BInt.ONE << 193) == basicExpMod(a1, BInt.ONE, BInt.ONE << 193))
     }
 }

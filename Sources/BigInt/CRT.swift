@@ -5,7 +5,7 @@
 //  Created by Leif Ibsen on 25/04/2023.
 //
 
-public struct CRT {
+public struct CRT: Sendable {
 
     static func uc(_ m: [BInt]) -> ([BInt], [BInt]) {
         var u = [BInt](repeating: BInt.ZERO, count: m.count)

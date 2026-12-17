@@ -5,10 +5,10 @@
 //  Created by Leif Ibsen on 24/01/2021.
 //
 
-import XCTest
+import Testing
 @testable import BigInt
 
-class JacobiTest: XCTestCase {
+@Suite struct JacobiTest {
 
     func doTest1(_ a: Int, _ b: Int, _ m: Int, _ n: Int) {
         let am = BInt(a).jacobiSymbol(m)
@@ -16,8 +16,8 @@ class JacobiTest: XCTestCase {
         let an = BInt(a).jacobiSymbol(n)
         let abm = (BInt(a) * b).jacobiSymbol(m)
         let amn = BInt(a).jacobiSymbol(m * n)
-        XCTAssertEqual(abm, am * bm)
-        XCTAssertEqual(amn, am * an)
+        #expect(abm == am * bm)
+        #expect(amn == am * an)
     }
 
     func doTest2(_ a: Int, _ b: Int, _ m: BInt, _ n: BInt) {
@@ -26,8 +26,8 @@ class JacobiTest: XCTestCase {
         let an = BInt(a).jacobiSymbol(n)
         let abm = (BInt(a) * b).jacobiSymbol(m)
         let amn = BInt(a).jacobiSymbol(m * n)
-        XCTAssertEqual(abm, am * bm)
-        XCTAssertEqual(amn, am * an)
+        #expect(abm == am * bm)
+        #expect(amn == am * an)
     }
 
     func doTest(_ a: Int, _ b: Int, _ m: Int, _ n: Int) {
@@ -35,14 +35,14 @@ class JacobiTest: XCTestCase {
         doTest2(a, b, BInt(m), BInt(n))
     }
 
-    func test1() {
+    @Test func test1() {
         doTest(0, 0, 5, 11)
         doTest(3, 4, 5, 11)
         doTest(0, 0, 33, 11)
         doTest(3, 4, 33, 11)
     }
 
-    func test2() {
+    @Test func test2() {
         let b1000 = BInt(1000)
         for _ in 0 ..< 100 {
             let a = b1000.randomLessThan().asInt()!

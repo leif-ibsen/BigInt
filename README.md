@@ -16,7 +16,7 @@ Jacobi symbol, Kronecker symbol, Factorial function, Binomial function, Fibonacc
 * **Chinese Remainder Theorem:** Compute the CRT value from given residues and moduli
 
 
-BigInt requires Swift 5.0. It also requires that the `Int` and `UInt` types be 64 bit types.
+BigInt requires Swift 6. It also requires that the `Int` and `UInt` types be 64 bit types.
 
 Its documentation is build with the DocC plugin and published on GitHub Pages at this location:
 

@@ -5,10 +5,10 @@
 //  Created by Leif Ibsen on 02/01/2019.
 //
 
-import XCTest
+import Testing
 @testable import BigInt
 
-class ModInverseTest: XCTestCase {
+@Suite struct ModInverseTest {
 
     func doTest(_ n: Int, _ m: Int) {
         for _ in 0 ..< 100 {
@@ -18,10 +18,10 @@ class ModInverseTest: XCTestCase {
                 x1 = BInt(1)
             }
             if x1.gcd(p1) == BInt.ONE {
-                XCTAssert((x1 * x1.modInverse(p1)).mod(p1) == BInt.ONE)
-                XCTAssert(((-x1) * (-x1).modInverse(p1)).mod(p1) == BInt.ONE)
+                #expect((x1 * x1.modInverse(p1)).mod(p1) == BInt.ONE)
+                #expect(((-x1) * (-x1).modInverse(p1)).mod(p1) == BInt.ONE)
                 if let pp1 = p1.asInt() {
-                    XCTAssert(x1.modInverse(p1) == x1.modInverse(pp1))
+                    #expect(x1.modInverse(p1) == x1.modInverse(pp1))
                 }
             }
             if x1.isEven {
@@ -31,13 +31,13 @@ class ModInverseTest: XCTestCase {
                 let m = BInt.ONE << i
                 let q1 = x1.modInverse(m)
                 let q2 = (-x1).modInverse(m)
-                XCTAssertEqual((q1 * x1).mod(m), BInt.ONE)
-                XCTAssertEqual((q2 * (-x1)).mod(m), BInt.ONE)
+                #expect((q1 * x1).mod(m) == BInt.ONE)
+                #expect((q2 * (-x1)).mod(m) == BInt.ONE)
             }
         }
     }
     
-    func test1() {
+    @Test func test1() {
         doTest(3, 4)
         doTest(30, 40)
         doTest(300, 400)
@@ -46,38 +46,38 @@ class ModInverseTest: XCTestCase {
         doTest(400, 300)
     }
     
-    func test2() {
-        XCTAssertEqual(BInt.TWO.modInverse(1), 0)
-        XCTAssertEqual((-BInt.TWO).modInverse(1), 0)
-        XCTAssertEqual(BInt.THREE.modInverse(1), 0)
-        XCTAssertEqual((-BInt.THREE).modInverse(1), 0)
-        XCTAssertEqual(BInt.TWO.modInverse(BInt.ONE), BInt.ZERO)
-        XCTAssertEqual((-BInt.TWO).modInverse(BInt.ONE), BInt.ZERO)
-        XCTAssertEqual(BInt.THREE.modInverse(BInt.ONE), BInt.ZERO)
-        XCTAssertEqual((-BInt.THREE).modInverse(BInt.ONE), BInt.ZERO)
+    @Test func test2() {
+        #expect(BInt.TWO.modInverse(1) == 0)
+        #expect((-BInt.TWO).modInverse(1) == 0)
+        #expect(BInt.THREE.modInverse(1) == 0)
+        #expect((-BInt.THREE).modInverse(1) == 0)
+        #expect(BInt.TWO.modInverse(BInt.ONE) == BInt.ZERO)
+        #expect((-BInt.TWO).modInverse(BInt.ONE) == BInt.ZERO)
+        #expect(BInt.THREE.modInverse(BInt.ONE) == BInt.ZERO)
+        #expect((-BInt.THREE).modInverse(BInt.ONE) == BInt.ZERO)
     }
     
-    func test3() {
+    @Test func test3() {
         let x1 = BInt.ONE << 20 + 1
         let x2 = BInt.ONE << 200 + 1
         for i in 1 ... 62 {
             let m = 1 << i
-            XCTAssertEqual(BInt(x1.modInverse(m)), x1.modInverse(BInt(m)))
-            XCTAssertEqual((x1 * x1.modInverse(m)).mod(m), 1)
+            #expect(BInt(x1.modInverse(m)) == x1.modInverse(BInt(m)))
+            #expect((x1 * x1.modInverse(m)).mod(m) == 1)
             
-            XCTAssertEqual(BInt((-x1).modInverse(m)), (-x1).modInverse(BInt(m)))
-            XCTAssertEqual(((-x1) * (-x1).modInverse(m)).mod(m), 1)
+            #expect(BInt((-x1).modInverse(m)) == (-x1).modInverse(BInt(m)))
+            #expect(((-x1) * (-x1).modInverse(m)).mod(m) == 1)
 
-            XCTAssertEqual(BInt(x2.modInverse(m)), x2.modInverse(BInt(m)))
-            XCTAssertEqual((x2 * x2.modInverse(m)).mod(m), 1)
+            #expect(BInt(x2.modInverse(m)) == x2.modInverse(BInt(m)))
+            #expect((x2 * x2.modInverse(m)).mod(m) == 1)
 
-            XCTAssertEqual(BInt((-x2).modInverse(m)), (-x2).modInverse(BInt(m)))
-            XCTAssertEqual(((-x2) * (-x2).modInverse(m)).mod(m), 1)
+            #expect(BInt((-x2).modInverse(m)) == (-x2).modInverse(BInt(m)))
+            #expect(((-x2) * (-x2).modInverse(m)).mod(m) == 1)
         }
-        XCTAssertEqual(BInt(x1.modInverse(1)), x1.modInverse(BInt(1)))
-        XCTAssertEqual(BInt((-x1).modInverse(1)), (-x1).modInverse(BInt(1)))
-        XCTAssertEqual(BInt(x2.modInverse(1)), x2.modInverse(BInt(1)))
-        XCTAssertEqual(BInt((-x2).modInverse(1)), (-x2).modInverse(BInt(1)))
+        #expect(BInt(x1.modInverse(1)) == x1.modInverse(BInt(1)))
+        #expect(BInt((-x1).modInverse(1)) == (-x1).modInverse(BInt(1)))
+        #expect(BInt(x2.modInverse(1)) == x2.modInverse(BInt(1)))
+        #expect(BInt((-x2).modInverse(1)) == (-x2).modInverse(BInt(1)))
     }
     
 }

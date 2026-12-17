@@ -5,10 +5,10 @@
 //  Created by Leif Ibsen on 11/12/2018.
 //
 
-import XCTest
+import Testing
 @testable import BigInt
 
-class DivRoundedTest: XCTestCase {
+@Suite struct DivRoundedTest {
 
     func sameSignB(_ x: BInt, _ d: BInt) -> Bool {
         return x.isNegative == d.isNegative
@@ -19,46 +19,46 @@ class DivRoundedTest: XCTestCase {
     }
 
     func checkB(_ x: BInt, _ d: BInt, _ q: BInt, _ r: BInt, _ qc: BInt, _ rc: BInt, _ qf: BInt, _ rf: BInt) {
-        XCTAssertTrue(x == d * q + r)
-        XCTAssertTrue(x == d * qc + rc)
-        XCTAssertTrue(x == d * qf + rf)
-        XCTAssertTrue(r.abs < d.abs)
-        XCTAssertTrue(rc.abs < d.abs)
-        XCTAssertTrue(rf.abs < d.abs)
+        #expect(x == d * q + r)
+        #expect(x == d * qc + rc)
+        #expect(x == d * qf + rf)
+        #expect(r.abs < d.abs)
+        #expect(rc.abs < d.abs)
+        #expect(rf.abs < d.abs)
         if r.isZero {
-            XCTAssertTrue(rc.isZero)
-            XCTAssertTrue(rf.isZero)
-            XCTAssertTrue(q == qc)
-            XCTAssertTrue(q == qf)
+            #expect(rc.isZero)
+            #expect(rf.isZero)
+            #expect(q == qc)
+            #expect(q == qf)
         } else {
-            XCTAssertTrue(qf != qc && rf != rc)
-            XCTAssertTrue((q == qc && r == rc) || (q == qf && r == rf))
-            XCTAssertTrue(sameSignB(r, x))
-            XCTAssertTrue(!sameSignB(rc, d))
-            XCTAssertTrue(sameSignB(rf, d))
+            #expect(qf != qc && rf != rc)
+            #expect((q == qc && r == rc) || (q == qf && r == rf))
+            #expect(sameSignB(r, x))
+            #expect(!sameSignB(rc, d))
+            #expect(sameSignB(rf, d))
         }
     }
 
     func checkI(_ x: BInt, _ d: Int, _ q: BInt, _ r: Int, _ qc: BInt, _ rc: Int, _ qf: BInt, _ rf: Int) {
-        XCTAssertTrue(x == d * q + r)
-        XCTAssertTrue(x == d * qc + rc)
-        XCTAssertTrue(x == d * qf + rf)
+        #expect(x == d * q + r)
+        #expect(x == d * qc + rc)
+        #expect(x == d * qf + rf)
         if d > Int.min {
-            XCTAssertTrue(abs(r) < abs(d))
-            XCTAssertTrue(abs(rc) < abs(d))
-            XCTAssertTrue(abs(rf) < abs(d))
+            #expect(abs(r) < abs(d))
+            #expect(abs(rc) < abs(d))
+            #expect(abs(rf) < abs(d))
         }
         if r == 0 {
-            XCTAssertTrue(rc == 0)
-            XCTAssertTrue(rf == 0)
-            XCTAssertTrue(q == qc)
-            XCTAssertTrue(q == qf)
+            #expect(rc == 0)
+            #expect(rf == 0)
+            #expect(q == qc)
+            #expect(q == qf)
         } else {
-            XCTAssertTrue(qf != qc && rf != rc)
-            XCTAssertTrue((q == qc && r == rc) || (q == qf && r == rf))
-            XCTAssertTrue(sameSignB(BInt(r), x))
-            XCTAssertTrue(!sameSignI(rc, d))
-            XCTAssertTrue(sameSignI(rf, d))
+            #expect(qf != qc && rf != rc)
+            #expect((q == qc && r == rc) || (q == qf && r == rf))
+            #expect(sameSignB(BInt(r), x))
+            #expect(!sameSignI(rc, d))
+            #expect(sameSignI(rf, d))
         }
     }
 
@@ -96,7 +96,7 @@ class DivRoundedTest: XCTestCase {
         checkI(x, d, q2, r2, qc2, rc2, qf2, rf2)
     }
     
-    func testB() {
+    @Test func testB() {
         doTestB(BInt(0), BInt(7))
         doTestB(BInt(0), BInt(-7))
         doTestB(BInt(1), BInt(7))
@@ -114,7 +114,7 @@ class DivRoundedTest: XCTestCase {
         }
     }
 
-    func testI() {
+    @Test func testI() {
         doTestI(BInt(0), 7)
         doTestI(BInt(0), -7)
         doTestI(BInt(0), Int.max)
